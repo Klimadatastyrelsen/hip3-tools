@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "usikkerhed-i-grafer"
+version = "0.1.0"
+description = "Vis de simulerede og observerede trykniveauer og vandføring"
+requires-python = ">=3.10"
+dependencies = [
+    "ipykernel",
+    "nbformat",
+    "nbstripout",
+    "notebook",
+    "plotly",
+    "pytest",
+    "PyYAML",
+    "requests",
+]
+
+[tool.setuptools]
+packages = []
+py-modules = []
