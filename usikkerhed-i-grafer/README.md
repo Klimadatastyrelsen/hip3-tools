@@ -89,3 +89,12 @@ jupyter-notebook src.ipynb
 
 * Definer koordinater i afsnit 3.1 (`x` og `y`). Format: ETRS89 / UTM zone 32N
 * Koordinater kan ses i HIP.
+
+### Test
+
+Testfiler er placeret i mappen `tests`. Test kan eksekveres ved hjælp af `pytest` (som allerede er en del af det virtuelle miljø, som er dannet under Forberedelser).
+
+```bash
+cd sti/til/hip3-tools/usikkerhed-i-grafer
+pytest
+```
