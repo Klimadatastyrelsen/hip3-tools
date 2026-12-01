@@ -1,7 +1,16 @@
 import requests
 import plotly.graph_objects as go
 import math
+from pathlib import Path
+import yaml
 
+
+def hent_token(sti_til_yaml='.'):
+    konfig_sti = sti_til_yaml / Path("token.yaml")
+    with konfig_sti.open(encoding="utf-8") as konfig_fil:
+        konfig = yaml.safe_load(konfig_fil)
+    token = konfig["token"]
+    return token
 
 
 def forbered_api(x=None, y=None, boringsid=None, indtag=None):
