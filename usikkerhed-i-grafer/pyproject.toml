@@ -8,14 +8,14 @@ version = "0.1.0"
 description = "Vis de simulerede og observerede trykniveauer og vandføring"
 requires-python = ">=3.10"
 dependencies = [
-    "ipykernel",
-    "nbformat",
-    "nbstripout",
-    "notebook",
-    "plotly",
-    "pytest",
-    "PyYAML",
-    "requests",
+    "ipykernel>=7.4",
+    "nbformat>=5.11",
+    "nbstripout>=0.9",
+    "notebook>=7.6",
+    "plotly>=7.2",
+    "pytest>=9.2",
+    "PyYAML>=6.0",
+    "requests>=2.34",
 ]
 
 [tool.setuptools]
