@@ -67,6 +67,8 @@ def forbered_grafinput_grundvand(resultater, boringsid):
 
 
 def forbered_grafinput_vandfoering(resultater):
+    if resultater is None:
+        return None, None, None, None
 
     datoer_obs = list()
     obs = list()
@@ -128,6 +130,9 @@ def forbered_tidsserier(alle_tidsserier):
             signatur_suffiks = f" {no}/{observationsdybde}m"
         except KeyError:
             signatur_suffiks = ""
+
+        if observationer is None:
+            continue
             
         graf_tidsserier.append(go.Scatter(
             x=observationer['dato'],
@@ -153,6 +158,7 @@ def forbered_tidsserier(alle_tidsserier):
 
 def plot_usikkerheder(tidsserier, meta):
     if meta is None:
+        print('Ingen tidsserie fundet, vælg et andet punkt.')
         return
     xakse_format = "%Y-%m-%d"
     fig = go.Figure(
