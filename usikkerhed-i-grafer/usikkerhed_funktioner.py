@@ -18,7 +18,7 @@ def forbered_api(x=None, y=None, boringsid=None, indtag=None):
     if boringsid is not None:
         url = "https://api.dataforsyningen.dk/rest/hydro_model/v1.0/trykniveauobservationer"
         param ={
-            "boringsid": boringsid + '_' + str(indtag)
+            "boringsid": boringsid.strip() + '_' + str(indtag)
         }
     else:
         url = "https://api.dataforsyningen.dk/rest/hydro_model/v1.0/vandfoeringer/100m/stationer"
@@ -55,7 +55,7 @@ def forbered_grafinput_grundvand(resultater, boringsid):
 
     observationsdybde = resultater['data'][0]['observationsdybde']
 
-    graf_titel = f"Trykniveau, boringsid: {boringsid}"
+    graf_titel = f"Trykniveau, boringsid: {boringsid.strip()}"
     y_titel = "trykniveau (m)"
 
     meta = {
