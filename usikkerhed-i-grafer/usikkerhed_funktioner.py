@@ -18,7 +18,7 @@ def forbered_api(x=None, y=None, boringsid=None, indtag=None):
     if boringsid is not None:
         url = "https://api.dataforsyningen.dk/rest/hydro_model/v1.0/trykniveauobservationer"
         param ={
-            "boringsid": boringsid + '_' + str(indtag)
+            "boringsid": boringsid.strip() + '_' + str(indtag)
         }
     else:
         url = "https://api.dataforsyningen.dk/rest/hydro_model/v1.0/vandfoeringer/100m/stationer"
@@ -55,7 +55,7 @@ def forbered_grafinput_grundvand(resultater, boringsid):
 
     observationsdybde = resultater['data'][0]['observationsdybde']
 
-    graf_titel = f"Trykniveau, boringsid: {boringsid}"
+    graf_titel = f"Trykniveau, boringsid: {boringsid.strip()}"
     y_titel = "trykniveau (m)"
 
     meta = {
@@ -67,6 +67,8 @@ def forbered_grafinput_grundvand(resultater, boringsid):
 
 
 def forbered_grafinput_vandfoering(resultater):
+    if resultater is None:
+        return None, None, None, None
 
     datoer_obs = list()
     obs = list()
@@ -128,6 +130,9 @@ def forbered_tidsserier(alle_tidsserier):
             signatur_suffiks = f" {no}/{observationsdybde}m"
         except KeyError:
             signatur_suffiks = ""
+
+        if observationer is None:
+            continue
             
         graf_tidsserier.append(go.Scatter(
             x=observationer['dato'],
@@ -153,6 +158,7 @@ def forbered_tidsserier(alle_tidsserier):
 
 def plot_usikkerheder(tidsserier, meta):
     if meta is None:
+        print('Ingen tidsserie fundet, vælg et andet punkt.')
         return
     xakse_format = "%Y-%m-%d"
     fig = go.Figure(

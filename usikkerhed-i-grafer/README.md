@@ -14,6 +14,7 @@ Følgende trin skal kun udføres én gang (første gang, man anvender scriptet).
 Vælg den fortrukne metode, eksempelvis `git clone`:
 
 ```bash
+cd sti/til/den/mappe/hvori/hip3-tools/placeres
 git clone https://github.com/Klimadatastyrelsen/hip3-tools.git
 ```
 
@@ -42,8 +43,8 @@ conda install -c conda-forge conda-pyproject-toml
 * **Generer** dit virtuelle miljø (navnet efter `--name` kan defineres frit):
 
 ```bash
-cd sti/til/hip3-tools/usikkerhed-i-grafer
-conda create --name demo-env --file pyproject.toml
+cd sti/til/hip3-tools
+conda create --name demo-env --file usikkerhed-i-grafer/pyproject.toml
 ```
 
 ### 4. Fjern output fra git-historikken
@@ -51,6 +52,8 @@ conda create --name demo-env --file pyproject.toml
 Scriptet anvender `jupyter-notebook`, som kan evalueres direkte i browservinduet. For at undgå at git gemmer output fra hver evaluering, kør følgende kommando:
 
 ```bash
+cd sti/til/hip3-tools
+conda activate demo-env
 nbstripout --install
 ```
 
@@ -63,14 +66,14 @@ nbstripout --install
 * **Aktiver** dit virtuelle miljø
 
 ```bash
-cd sti/til/hip3-tools/usikkerhed-i-grafer
 conda activate demo-env
 ```
 
 * **Start** `jupyter-notebook`
 
 ```bash
-jupyter-notebook src.ipynb
+cd sti/til/hip3-tools
+jupyter-notebook usikkerhed-i-grafer/usikkerhed-i-grafer.ipynb
 ```
 
 * **Beregn** hver celle individuelt: tryk på `Shift` + `Enter` for at evaluere og gå videre til den næste celle.
